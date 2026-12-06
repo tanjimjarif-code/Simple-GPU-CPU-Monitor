@@ -9,10 +9,17 @@ import glob
 import os
 import shutil
 import subprocess
-
-from sensors import Readings
+from dataclasses import dataclass, field
 
 HWMON = "/sys/class/hwmon"
+
+
+@dataclass
+class Readings:
+    cpu: float | None = None
+    gpu: float | None = None
+    notes: list[str] = field(default_factory=list)
+
 
 CPU_CHIPS = ["k10temp", "zenpower", "coretemp", "cpu_thermal", "acpitz"]
 CPU_PREFER = ["tctl", "tdie", "package"]
